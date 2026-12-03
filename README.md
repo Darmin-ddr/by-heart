@@ -4,7 +4,7 @@
 
 ### 👉 [Abrir By Heart](https://darmin-ddr.github.io/by-heart/)
 
-> **En pruebas.** Funciona con 91 verbos de dos listados de referencia (3º de ESO y EOI A2); falta revisar los trucos y la traducción. El plan está en [`SPEC.md`](SPEC.md), sección 13.
+> **En pruebas.** Funciona con 100 verbos: los de dos listados de referencia (3º de ESO y EOI A2) y 9 añadidos; falta revisar los trucos y la traducción. El plan está en [`SPEC.md`](SPEC.md), sección 13.
 
 ## Qué será
 

@@ -17,4 +17,4 @@ El PDF es un escaneo sin texto: estas filas están transcritas a mano y no se co
 | 9 | rise | rose | risen | subir, salir (el sol) | subir, salir (un astro) | El participio acaba en -n o -en, como drive, eat y fall. |
 | 10 | shoot | shot | shot | disparar | disparar | Cambia la vocal, y pasado y participio son iguales, como en find, get y hang. |
 | 11 | smell | smelt | smelt | oler | oler | Pasado y participio iguales, acabados en -t, como build, dream y learn. |
-| 12 | sweat | sweat | sweat | sudar | sudar | Las tres formas son iguales, como en bet, cost y cut. |
+| 12 | sweat | sweat | sweat | sudar | sudar | En el listado, las tres iguales (sweat). También vale sweated, lo habitual en inglés británico. |

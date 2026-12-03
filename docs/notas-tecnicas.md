@@ -3,7 +3,7 @@
 By Heart parte de una copia de Capitalia 1.3.2. Desde el 16/11/2026 el código ya no tiene nada de países, mapas ni continentes, ni grupos de verbos: una sola lista de verbos, en el orden del listado.
 
 ## Estructura
-- `src/data/`: el contenido. `verbs.json` (modelo de SPEC 12) lo genera `scripts/generar-verbos.cjs` a partir de su propia tabla, comprobando cada fila contra el texto del PDF del listado (`pdftotext -raw`); los 12 verbos de la EOI van aparte (`FILAS_EOI`), transcritos a mano. Ahí están también la traducción (`CASTELLANO`) y las familias que dan el truco de cada verbo (`FAMILIAS`). Para cambiar un verbo, un significado o un truco, se cambia ahí y se regenera. Detalles del listado: `docs/listas/README.md`.
+- `src/data/`: el contenido. `verbs.json` (modelo de SPEC 12) lo genera `scripts/generar-verbos.cjs` a partir de su propia tabla, comprobando cada fila contra el texto del PDF del listado (`pdftotext -raw`); los 12 verbos de la EOI van aparte (`FILAS_EOI`), transcritos a mano, y los 9 añadidos por el responsable también (`FILAS_PROPIAS`). Las variantes aceptadas están en `VARIANTES_PASADO` y `VARIANTES_PARTICIPIO`. Ahí están también la traducción (`CASTELLANO`) y las familias que dan el truco de cada verbo (`FAMILIAS`). Para cambiar un verbo, un significado o un truco, se cambia ahí y se regenera. Detalles del listado: `docs/listas/README.md`.
 - `src/logic/`: lógica pura con tests (`tests/`). Nada de DOM.
   - `types.ts` (`Verbo`), `verbos.ts` (formas para enseñar).
   - `progreso.ts`: estado guardado, FSRS, escalones (`ESCALONES`: elegir, emparejar, completar, tablamuda), verbos dominados y verbos en curso (`verbosEnCurso`, lo que trabaja Aprender).

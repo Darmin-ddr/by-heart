@@ -24,7 +24,7 @@ Herramienta interactiva para que un alumno de secundaria se aprenda de memoria l
 - **Módulo 2: phrasal verbs.** Hito posterior, con su propio diseño (ver 3.4). No se adelanta nada.
 - **Una sola lista de verbos, sin grupos** (decisión del responsable, 16/11/2026: los grupos por patrón complicaban y hacían obvias algunas preguntas). Se avanza de pocos en pocos verbos, en el orden del listado; los de la lista de examen, antes.
 - Las **familias** (verbos que cambian igual: *sing, sang, sung*; *ring, rang, rung*...) no se enseñan como grupos: aparecen en el truco de cada verbo ("Pasado con a y participio con u, como begin, drink y ring").
-- **Lista base: de momento, un listado de referencia** de internet (`docs/listas/`): 79 verbos de 3º de ESO del IES Alexandre Bóveda, más 12 del listado de la EOI (A2) que no estaban en ese (91 en total; decisión del responsable, 03/12/2026). **No es el listado de clase**: cuando llegue el de clase, lo sustituye y pasa a ser la fuente de verdad (qué verbos entran, con qué formas y con qué significado).
+- **Lista base: de momento, un listado de referencia** de internet (`docs/listas/`): 79 verbos de 3º de ESO del IES Alexandre Bóveda, más 12 del listado de la EOI (A2) que no estaban en ese y 9 añadidos por el responsable para llegar a 100 (decisión del responsable, 03/12/2026; ver `docs/listas/anadidos.md`). **No es el listado de clase**: cuando llegue el de clase, lo sustituye y pasa a ser la fuente de verdad (qué verbos entran, con qué formas y con qué significado).
 - **Significados en castellano.** El listado de referencia los da en gallego; la app los enseña traducidos (decisión del responsable, 16/11/2026), sin que dos verbos tengan el mismo.
 - **Filtro "solo examen"**: el adulto marca qué verbos entran en un examen concreto.
 
@@ -155,7 +155,7 @@ Progreso (local): como en Capitalia, por verbo en lugar de por país.
 
 ## 13. Hitos
 
-**Estado (16/11/2026):** hitos 0, 1, 2 y 4 hechos y probados en el navegador del ordenador: cuadrícula, los cuatro escalones, Explorar, Hoy, Examen y panel de adultos. Del hito 3 están cargados los 91 verbos de dos listados de referencia (no el de clase), con los significados en castellano; falta revisar los trucos y la traducción. Sin grupos y con Elegir por significado (16/11/2026). Del hito 5, las guías del alumno y de adultos ya hablan de verbos. Falta probarlo todo en iPad y móvil, y publicarlo.
+**Estado (16/11/2026):** hitos 0, 1, 2 y 4 hechos y probados en el navegador del ordenador: cuadrícula, los cuatro escalones, Explorar, Hoy, Examen y panel de adultos. Del hito 3 están cargados 100 verbos: los de dos listados de referencia (no el de clase) y 9 añadidos, con los significados en castellano; falta revisar los trucos y la traducción. Sin grupos y con Elegir por significado (16/11/2026). Del hito 5, las guías del alumno y de adultos ya hablan de verbos. Falta probarlo todo en iPad y móvil, y publicarlo.
 
 0. **Puesta a punto:** nombre, textos, icono provisional y claves de guardado propias; retirar el mapa. La app compila, pasa los tests y abre, aunque esté vacía de contenido. Adaptar también `CLAUDE.md` y el README, que aún hablan de capitales.
 1. **Prototipo con unos pocos verbos**: cuadrícula, Elegir y Emparejar, feedback. Probar en iPad y móvil.

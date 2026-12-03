@@ -111,20 +111,37 @@ sweat|sweat|sweat|sudar
 `.trim().split('\n').map((l) => l.split('|'));
 const DE_EOI = new Set(FILAS_EOI.map(([i]) => i));
 
+// Verbos que no vienen de ningún listado: los añadió el responsable para llegar a 100 (03/12/2026).
+// Frecuentes en A2 / 3º de ESO. Formas comprobadas en el Cambridge Advanced Learner's Dictionary
+// (dictionary.cambridge.org, 03/12/2026). Cuando llegue el listado de clase, son los primeros que hay que revisar.
+// infinitivo | pasado | participio
+const FILAS_PROPIAS = `
+beat|beat|beaten
+bleed|bled|bled
+dig|dug|dug
+lead|led|led
+shake|shook|shaken
+shut|shut|shut
+sink|sank|sunk
+spell|spelt|spelt
+tear|tore|torn
+`.trim().split('\n').map((l) => l.split('|'));
+const PROPIOS = new Set(FILAS_PROPIAS.map(([i]) => i));
+
 // Familias de verbos que cambian igual. No se enseñan como grupos: sirven para el truco de cada
 // verbo, que nombra a otros de su familia ({otros}).
 const FAMILIAS = [
-  { truco: 'Las tres formas son iguales, como en {otros}.', verbos: 'bet cost cut hit let put read set hurt sweat' },
+  { truco: 'Las tres formas son iguales, como en {otros}.', verbos: 'bet cost cut hit let put read set hurt sweat shut' },
   { truco: 'Pasado y participio iguales, acabados en -ght, como {otros}.', verbos: 'bring buy catch fight teach think' },
   { truco: 'Pasado y participio iguales, acabados en -d, como {otros}.', verbos: 'have hear lay make pay say sell tell' },
-  { truco: 'La vocal doble se queda en una e corta, como en {otros}.', verbos: 'feed feel keep leave meet sleep sweep' },
-  { truco: 'Pasado y participio iguales, acabados en -t, como {otros}.', verbos: 'build dream learn lose mean send spend burn lend smell' },
-  { truco: 'Cambia la vocal, y pasado y participio son iguales, como en {otros}.', verbos: 'find get hang hold shine sit stand stick understand win light shoot' },
-  { truco: 'Pasado con a y participio con u, como {otros}.', verbos: 'begin drink ring run sing swim' },
+  { truco: 'La vocal doble se queda en una e corta, como en {otros}.', verbos: 'feed feel keep leave meet sleep sweep lead bleed' },
+  { truco: 'Pasado y participio iguales, acabados en -t, como {otros}.', verbos: 'build dream learn lose mean send spend burn lend smell spell' },
+  { truco: 'Cambia la vocal, y pasado y participio son iguales, como en {otros}.', verbos: 'find get hang hold shine sit stand stick understand win light shoot dig' },
+  { truco: 'Pasado con a y participio con u, como {otros}.', verbos: 'begin drink ring run sing swim sink' },
   { truco: 'Pasado con o, y el participio es el pasado más -n o -en, como {otros}.', verbos: 'break choose forget speak steal wake freeze' },
-  { truco: 'El participio acaba en -n o -en, como {otros}.', verbos: 'drive eat fall give hide ride see take write bite rise forgive' },
+  { truco: 'El participio acaba en -n o -en, como {otros}.', verbos: 'drive eat fall give hide ride see take write bite rise forgive beat shake' },
   { truco: 'Pasado en -ew y participio en -wn, como {otros}.', verbos: 'draw fly grow know show throw blow' },
-  { truco: null, verbos: 'be become come do go wear' },
+  { truco: null, verbos: 'be become come do go wear tear' },
 ];
 // Trucos y datos propios de algún verbo (sustituyen al del grupo).
 const TRUCO_PROPIO = {
@@ -133,10 +150,24 @@ const TRUCO_PROPIO = {
   run: 'Pasado con a (ran); el participio vuelve a ser run.',
   show: 'El pasado es regular (showed); el participio, shown.',
   forgive: 'Es give con for delante: forgave, forgiven, igual que gave, given.',
+  shake: 'Como take: took, taken. Aquí, shook, shaken.',
+  wear: 'Como tear: tore, torn. Aquí, wore, worn.',
+  tear: 'Como wear: wore, worn. Aquí, tore, torn.',
+  sweat: 'En el listado, las tres iguales (sweat). También vale sweated, lo habitual en inglés británico.',
 };
 const NOTA = { read: 'Se escribe igual en las tres, pero el pasado y el participio suenan como "red".' };
-// Variantes: solo las que da el propio listado. learned y dreamed quedan pendientes de comprobar en un diccionario.
-const VARIANTES_PARTICIPIO = { get: ['gotten'], go: ['gone', 'been'] };
+// Variantes: se enseña la forma del listado y se aceptan también estas. Las de get y go las da el propio listado;
+// las demás, el Cambridge Advanced Learner's Dictionary (dictionary.cambridge.org, consultado el 03/12/2026).
+// No se aceptan las que en Cambridge son de otro sentido (hanged, ringed, costed) ni las anticuadas (writ).
+const VARIANTES_PASADO = {
+  burn: ['burned'], dream: ['dreamed'], learn: ['learned'], light: ['lighted'], shine: ['shined'],
+  sink: ['sunk'], smell: ['smelled'], spell: ['spelled'], sweat: ['sweated'], wake: ['waked'],
+};
+const VARIANTES_PARTICIPIO = {
+  get: ['gotten'], go: ['gone', 'been'],
+  beat: ['beat'], burn: ['burned'], dream: ['dreamed'], learn: ['learned'], light: ['lighted'], shine: ['shined'],
+  smell: ['smelled'], spell: ['spelled'], sweat: ['sweated'], wake: ['waked'],
+};
 
 // Significado que enseña la app: traducción al castellano del original gallego (propia, revisable).
 // Se queda con los sentidos principales y evita que dos verbos tengan el mismo significado.
@@ -164,6 +195,10 @@ const CASTELLANO = {
   bite: 'morder, picar', blow: 'soplar', burn: 'quemar, arder', forgive: 'perdonar',
   freeze: 'helar, congelar', hurt: 'herir, hacer daño', lend: 'prestar', light: 'encender',
   rise: 'subir, salir (el sol)', shoot: 'disparar', smell: 'oler', sweat: 'sudar',
+  // Los añadidos por el responsable: traducción propia.
+  beat: 'vencer, batir', bleed: 'sangrar', dig: 'cavar', lead: 'guiar, dirigir',
+  shake: 'agitar, sacudir, temblar', shut: 'cerrar', sink: 'hundir(se)', spell: 'deletrear',
+  tear: 'rasgar, romper (papel, tela)',
 };
 
 const familiaDe = new Map();
@@ -178,18 +213,19 @@ function otrosDe(infinitivo) {
 }
 
 const errores = [];
-for (const [i] of [...FILAS, ...FILAS_EOI]) if (!CASTELLANO[i]) errores.push(`sin traducción: ${i}`);
+for (const [i] of [...FILAS, ...FILAS_EOI, ...FILAS_PROPIAS]) if (!CASTELLANO[i]) errores.push(`sin traducción: ${i}`);
 for (const [i] of FILAS_EOI) if (FILAS.some(([j]) => j === i)) errores.push(`de la EOI pero ya en el listado: ${i}`);
+for (const [i] of FILAS_PROPIAS) if ([...FILAS, ...FILAS_EOI].some(([j]) => j === i)) errores.push(`añadido pero ya en un listado: ${i}`);
 const repetidos = Object.values(CASTELLANO).filter((s, i, a) => a.indexOf(s) !== i);
 if (repetidos.length) errores.push(`significados repetidos: ${repetidos.join(', ')}`);
-// Orden de la app: alfabético, como el listado; los de la EOI entran en su sitio.
-const TODAS = [...FILAS, ...FILAS_EOI].sort(([a], [b]) => a.localeCompare(b));
+// Orden de la app: alfabético, como el listado; los de la EOI y los añadidos entran en su sitio.
+const TODAS = [...FILAS, ...FILAS_EOI, ...FILAS_PROPIAS].sort(([a], [b]) => a.localeCompare(b));
 const verbos = TODAS.map(([infinitivo, pasado, participio, significado]) => {
   const f = familiaDe.get(infinitivo);
   if (!f) errores.push(`sin familia: ${infinitivo}`);
   // Comprobación contra el PDF de 3º de ESO: la fila tal cual y el significado original (salvo los retoques anotados en docs/listas).
-  // Las filas de la EOI no se pueden comprobar (su PDF es un escaneo).
-  if (!DE_EOI.has(infinitivo)) {
+  // Las filas de la EOI no se pueden comprobar (su PDF es un escaneo), y las añadidas no vienen de ningún PDF.
+  if (!DE_EOI.has(infinitivo) && !PROPIOS.has(infinitivo)) {
     const fila = `To ${infinitivo} ${pasado} ${participio}`;
     if (!plano.includes(fila)) errores.push(`fila no encontrada en el PDF: ${fila}`);
     const sig = significado.replace('significar, ter', 'significar ter').replace(/^facer soar/, 'Facer soar');
@@ -201,7 +237,7 @@ const verbos = TODAS.map(([infinitivo, pasado, participio, significado]) => {
     infinitivo,
     pasado,
     participio,
-    variantesPasado: [],
+    variantesPasado: VARIANTES_PASADO[infinitivo] ?? [],
     variantesParticipio: VARIANTES_PARTICIPIO[infinitivo] ?? [],
     significado: CASTELLANO[infinitivo],
     variantesSignificado: [],
@@ -217,7 +253,7 @@ if (errores.length) {
 }
 
 const fuente =
-  "Listado de referencia (no es el de clase): '3ºESO – BASIC 80 IRREGULAR VERBS LIST – INFLUENCE TODAY 3', del IES Alexandre Bóveda (IRREGULAR VERBS LIST 3ESO.pdf), más 12 verbos que trae el listado de la EOI (A2) y no ese (EOI A2 verbos irregulares.pdf). Formas como en los listados, en orden alfabético; significados en castellano. Ver docs/listas/README.md. Los trucos son propios y están sin revisar por un adulto.";
+  "Listado de referencia (no es el de clase): '3ºESO – BASIC 80 IRREGULAR VERBS LIST – INFLUENCE TODAY 3', del IES Alexandre Bóveda (IRREGULAR VERBS LIST 3ESO.pdf), más 12 verbos que trae el listado de la EOI (A2) y no ese (EOI A2 verbos irregulares.pdf), y 9 añadidos por el responsable para llegar a 100. Formas como en los listados (las variantes aceptadas y los añadidos, comprobados en el Cambridge Advanced Learner's Dictionary), en orden alfabético; significados en castellano. Ver docs/listas/README.md. Los trucos son propios y están sin revisar por un adulto.";
 const lineas = verbos.map((v) => '    ' + JSON.stringify(v)).join(',\n');
 fs.writeFileSync(path.join(repo, 'src/data/verbs.json'), `{\n  "fuente": ${JSON.stringify(fuente)},\n  "verbos": [\n${lineas}\n  ]\n}\n`);
 
@@ -234,5 +270,29 @@ const tablaEoi = FILAS_EOI.map(([i, p, pp, s], n) => `| ${n + 1} | ${i} | ${p} |
 fs.writeFileSync(
   path.join(repo, 'docs/listas/eoi-a2.md'),
   `# Listado de la EOI (A2): los verbos añadidos\n\nEl listado \`docs/listas/pdf/EOI A2 verbos irregulares.pdf\` (fuera del repositorio), "Irregular verbs in groups", trae 81 verbos. 69 ya estaban en el de 3º de ESO, con las mismas formas. Estos 12 no estaban y se añadieron a la app (decisión del responsable, 03/12/2026).\n\nEl PDF es un escaneo sin texto: estas filas están transcritas a mano y no se comprueban automáticamente.\n\n| N.º | Infinitivo | Pasado | Participio | Significado en la app | Significado del PDF | Truco |\n| --- | --- | --- | --- | --- | --- | --- |\n${tablaEoi}\n`,
+);
+const tablaPropia = FILAS_PROPIAS.map(([i, p, pp], n) => `| ${n + 1} | ${i} | ${p} | ${pp} | ${CASTELLANO[i]} | ${trucoDe(i)} |`).join('\n');
+const tablaVariantes = verbos.filter((v) => v.variantesPasado.length || v.variantesParticipio.length)
+  .map((v) => `| ${v.infinitivo} | ${v.pasado} | ${v.variantesPasado.join(', ')} | ${v.participio} | ${v.variantesParticipio.join(', ')} |`).join('\n');
+fs.writeFileSync(
+  path.join(repo, 'docs/listas/anadidos.md'),
+  `# Verbos añadidos y variantes aceptadas
+
+## Verbos añadidos por el responsable
+
+No vienen de ningún listado: se añadieron para llegar a 100 verbos (decisión del responsable, 03/12/2026). Son frecuentes en A2 / 3º de ESO. Formas comprobadas en el Cambridge Advanced Learner's Dictionary (dictionary.cambridge.org, 03/12/2026). Cuando llegue el listado de clase, son los primeros que hay que revisar.
+
+| N.º | Infinitivo | Pasado | Participio | Significado en la app | Truco |
+| --- | --- | --- | --- | --- | --- |
+${tablaPropia}
+
+## Variantes aceptadas
+
+La app enseña la forma del listado y acepta también estas. Las de *get* y *go* las da el listado de 3º de ESO; las demás, el Cambridge Advanced Learner's Dictionary (consultado el 03/12/2026). No se aceptan las que en Cambridge son de otro sentido (*hanged*, de ahorcar; *ringed*, de rodear; *costed*, de calcular el coste) ni las anticuadas (*writ*).
+
+| Infinitivo | Pasado | También vale | Participio | También vale |
+| --- | --- | --- | --- | --- |
+${tablaVariantes}
+`,
 );
 console.log(`${verbos.length} verbos; ${verbos.filter((v) => v.trucos.length).length} con truco`);

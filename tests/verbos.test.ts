@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { verbos } from '../src/data';
 import { formasDe, partesQueCambian, tresFormas } from '../src/logic/verbos';
 import { crearPreguntaOpciones } from '../src/logic/opciones';
+import { corregirVerbo } from '../src/logic/formas';
 
 describe('verbs.json', () => {
   it('cada verbo tiene sus tres formas y su significado', () => {
@@ -18,6 +19,34 @@ describe('verbs.json', () => {
   it('no repite verbos ni significados', () => {
     expect(new Set(verbos.map((v) => v.significado)).size).toBe(verbos.length);
     expect(new Set(verbos.map((v) => v.id)).size).toBe(verbos.length);
+  });
+
+  it('100 verbos', () => {
+    expect(verbos.length).toBe(100);
+  });
+
+  it('acepta las variantes comprobadas en el diccionario y enseña la del listado', () => {
+    const de = (id: string) => verbos.find((v) => v.id === id)!;
+    for (const [id, pasado, participio] of [
+      ['sweat', 'sweated', 'sweated'],
+      ['burn', 'burned', 'burned'],
+      ['learn', 'learned', 'learned'],
+      ['spell', 'spelled', 'spelled'],
+      ['beat', 'beat', 'beat'],
+    ]) {
+      const r = corregirVerbo(de(id), { pasado, participio });
+      expect(r.acierto, id).toBe(true);
+      expect(r.pasado.correcta, id).toBe(de(id).pasado);
+    }
+    // Las de otro sentido no valen: hanged es "ahorcar".
+    expect(corregirVerbo(de('hang'), { pasado: 'hanged', participio: 'hanged' }).acierto).toBe(false);
+  });
+
+  it('las variantes son palabras distintas de la forma del listado', () => {
+    for (const v of verbos) {
+      for (const x of v.variantesPasado) expect(x, v.id).not.toBe(v.pasado);
+      for (const x of v.variantesParticipio) expect(x, v.id).not.toBe(v.participio);
+    }
   });
 
   it('en el orden del listado (alfabético)', () => {

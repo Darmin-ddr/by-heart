@@ -80,6 +80,6 @@ Transcripción de `docs/listas/pdf/IRREGULAR VERBS LIST 3ESO.pdf` (fuera del rep
 | 74 | throw | threw | thrown | lanzar, tirar | lanzar, tirar, botar | Pasado en -ew y participio en -wn, como draw, fly y grow. |
 | 75 | understand | understood | understood | entender, comprender | entender, comprender | Cambia la vocal, y pasado y participio son iguales, como en find, get y hang. |
 | 76 | wake | woke | woken | despertar(se) | espertar, acordar | Pasado con o, y el participio es el pasado más -n o -en, como break, choose y forget. |
-| 77 | wear | wore | worn | llevar puesto | levar posto, vestir |  |
+| 77 | wear | wore | worn | llevar puesto | levar posto, vestir | Como tear: tore, torn. Aquí, wore, worn. |
 | 78 | win | won | won | ganar | gañar (azar, competición) | Cambia la vocal, y pasado y participio son iguales, como en find, get y hang. |
 | 79 | write | wrote | written | escribir | escribir | El participio acaba en -n o -en, como drive, eat y fall. |
