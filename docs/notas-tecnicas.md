@@ -3,7 +3,7 @@
 By Heart parte de una copia de Capitalia 1.3.2. Desde el 16/11/2026 el código ya no tiene nada de países, mapas ni continentes, ni grupos de verbos: una sola lista de verbos, en el orden del listado.
 
 ## Estructura
-- `src/data/`: el contenido. `verbs.json` (modelo de SPEC 12) lo genera `scripts/generar-verbos.cjs` a partir de su propia tabla, comprobando cada fila contra el texto del PDF del listado (`pdftotext -raw`). Ahí están también la traducción (`CASTELLANO`) y las familias que dan el truco de cada verbo (`FAMILIAS`). Para cambiar un verbo, un significado o un truco, se cambia ahí y se regenera. Detalles del listado: `docs/listas/README.md`.
+- `src/data/`: el contenido. `verbs.json` (modelo de SPEC 12) lo genera `scripts/generar-verbos.cjs` a partir de su propia tabla, comprobando cada fila contra el texto del PDF del listado (`pdftotext -raw`); los 12 verbos de la EOI van aparte (`FILAS_EOI`), transcritos a mano. Ahí están también la traducción (`CASTELLANO`) y las familias que dan el truco de cada verbo (`FAMILIAS`). Para cambiar un verbo, un significado o un truco, se cambia ahí y se regenera. Detalles del listado: `docs/listas/README.md`.
 - `src/logic/`: lógica pura con tests (`tests/`). Nada de DOM.
   - `types.ts` (`Verbo`), `verbos.ts` (formas para enseñar).
   - `progreso.ts`: estado guardado, FSRS, escalones (`ESCALONES`: elegir, emparejar, completar, tablamuda), verbos dominados y verbos en curso (`verbosEnCurso`, lo que trabaja Aprender).
@@ -28,7 +28,7 @@ By Heart parte de una copia de Capitalia 1.3.2. Desde el 16/11/2026 el código y
 - En Windows el repositorio tiene saltos de línea CRLF: al editar ficheros con scripts, normalizar o usar el editor para no ensuciar el diff.
 - Icono: `pwsh scripts/generar-iconos.ps1` escribe `public/icono.svg` y los PNG (provisional).
 - GitHub: repositorio público `Darmin-ddr/by-heart` (desde el 16/11/2026). Se publica en https://darmin-ddr.github.io/by-heart/ con cada push a `main`.
-- **El PDF del listado no se sube** (`.gitignore`: `*.pdf`). Se quitó del historial antes de hacer público el repositorio (`git filter-branch`); la copia anterior está en un `git bundle` fuera del repositorio.
+- **Los PDF de los listados no se suben** (`.gitignore`: `*.pdf`). Se guardan en `docs/listas/pdf/`. Se quitó del historial antes de hacer público el repositorio (`git filter-branch`); la copia anterior está en un `git bundle` fuera del repositorio.
 - **No hay pruebas automáticas en navegador.** Las de Capitalia (Playwright) se retiraron porque buscaban países y mapas; están en su historial si hace falta rehacerlas. Mientras, se prueba a mano en el navegador.
 
 ## Guardado
