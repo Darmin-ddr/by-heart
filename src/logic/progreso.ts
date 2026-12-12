@@ -272,3 +272,13 @@ export function verbosEnCurso(estado: EstadoProgreso, verbos: readonly Verbo[], 
   // En el orden del listado, para que la cuadrícula no baile.
   return verbos.filter((v) => elegidos.has(v.id));
 }
+
+/**
+ * Los verbos con los que trabaja Aprender: los en curso o, si ya están todos
+ * aprendidos (no queda ninguno en curso ni sin empezar), todos. Así la escalera
+ * cuenta los aprendidos y el repaso con tabla muda tiene de dónde tirar.
+ */
+export function verbosDeAprender(estado: EstadoProgreso, verbos: readonly Verbo[], prioridad: ReadonlySet<string> = new Set()): readonly Verbo[] {
+  const enCurso = verbosEnCurso(estado, verbos, prioridad);
+  return enCurso.length ? enCurso : verbos;
+}

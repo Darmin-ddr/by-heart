@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aprendido, escalonDe, estadoVacio, registrarEscalon, verbosEnCurso } from '../src/logic/progreso';
+import { aprendido, escalonDe, estadoVacio, registrarEscalon, verbosDeAprender, verbosEnCurso } from '../src/logic/progreso';
 import { validarEstado } from '../src/logic/almacen';
 import { verbo } from './ayuda';
 
@@ -60,6 +60,19 @@ describe('escalones de aprendizaje', () => {
     // Si hay más empezados que el mínimo, salen todos.
     for (const id of ['A', 'C', 'D', 'F']) e.aprendizaje[id] = { escalon: 0, aciertos: 1, aprendido: false };
     expect(verbosEnCurso(e, vs, new Set(), 3)).toHaveLength(5);
+  });
+
+  it('Aprender con todos los verbos aprendidos: trabaja con todos, no con ninguno', () => {
+    const vs = ['A', 'B', 'C'].map((id) => verbo(id));
+    const e = estadoVacio();
+    expect(verbosDeAprender(e, vs).map((v) => v.id)).toEqual(['A', 'B', 'C']);
+    e.aprendizaje.A = { escalon: 3, aciertos: 0, aprendido: true };
+    e.aprendizaje.B = { escalon: 3, aciertos: 0, aprendido: true };
+    e.aprendizaje.C = { escalon: 2, aciertos: 0, aprendido: false };
+    expect(verbosDeAprender(e, vs).map((v) => v.id)).toEqual(['C']);
+    e.aprendizaje.C = { escalon: 3, aciertos: 0, aprendido: true };
+    expect(verbosEnCurso(e, vs)).toHaveLength(0);
+    expect(verbosDeAprender(e, vs).map((v) => v.id)).toEqual(['A', 'B', 'C']);
   });
 });
 

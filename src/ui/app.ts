@@ -4,7 +4,7 @@ import {
   borrarPerfil, cargarIndice, claveProgreso, crearPerfil, faltaNombre, guardarIndice, perfilDe, type IndicePerfiles,
 } from '../logic/perfiles';
 import { editarAlumno, elegirAlumno, nuevoAlumno } from './perfiles';
-import { dominados, empezado, estadoVacio, nivelesDe, registrarEscalon, registrarRespuesta, verbosEnCurso, type EstadoProgreso } from '../logic/progreso';
+import { dominados, empezado, estadoVacio, nivelesDe, registrarEscalon, registrarRespuesta, verbosDeAprender, verbosEnCurso, type EstadoProgreso } from '../logic/progreso';
 import { exportarCasa, importarCasa, nombreFicheroCasa } from '../logic/copia';
 import { crearSesionHoy, modoHoy, nuevosDeHoy, repasoAdelantado, repasosPendientes } from '../logic/hoy';
 import { resumenPortada } from '../logic/portada';
@@ -296,8 +296,9 @@ function arrancarCon(backend: AlmacenTexto | null, indice: IndicePerfiles, perfi
       return;
     }
     if (nueva === 'aprender') {
-      // Aprender: los verbos en curso (si se aprende uno, en la siguiente tanda entra otro).
-      const lista = enCurso();
+      // Aprender: los verbos en curso (si se aprende uno, en la siguiente tanda entra otro);
+      // con todos aprendidos, todos (si no, la escalera saldría a cero y el repaso, vacío).
+      const lista = verbosDeAprender(estado, verbos, prioridad());
       montarTablero(lista);
       modo = iniciarAprender(
         panel,
