@@ -1,3 +1,4 @@
+import { verbos } from '../data';
 import { boton, el } from './dom';
 
 declare const __VERSION__: string;
@@ -29,7 +30,7 @@ export function crearAcercaDe(): () => void {
       'dialogo-contenido',
       el('h2', 'dialogo-titulo', 'By Heart'),
       el('p', 'ayuda', `Versión ${__VERSION__} · ${__FECHA_COMPILACION__}`),
-      el('p', '', 'Verbos irregulares en inglés, de memoria. En construcción: todavía no hay verbos.'),
+      el('p', '', `Verbos irregulares en inglés, de memoria. En pruebas: ${verbos.length} verbos de listados de referencia, a la espera del de clase.`),
       el('p', '', AUTORIA),
       el('p', 'ayuda', 'Sin anuncios ni cuentas: tu progreso se guarda solo en este dispositivo y no se envía a ningún sitio.'),
       el('h3', 'dialogo-subtitulo', 'Créditos'),
