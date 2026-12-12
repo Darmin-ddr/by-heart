@@ -296,10 +296,13 @@ function arrancarCon(backend: AlmacenTexto | null, indice: IndicePerfiles, perfi
       return;
     }
     if (nueva === 'aprender') {
-      // Aprender: los verbos en curso (si se aprende uno, en la siguiente tanda entra otro);
-      // con todos aprendidos, todos (si no, la escalera saldría a cero y el repaso, vacío).
+      // Aprender: la cuadrícula, con los verbos en curso (si se aprende uno, en la siguiente tanda entra otro).
+      // Con todos aprendidos no queda ninguno: Aprender trabaja con todos (si no, la escalera saldría a
+      // cero y el repaso, vacío), pero la cuadrícula se oculta y el panel va a todo lo ancho, como en Examen.
+      // Se monta igualmente (oculta): las preguntas del repaso la usan.
       const lista = verbosDeAprender(estado, verbos, prioridad());
       montarTablero(lista);
+      if (!enCurso().length) contenedorTablero.hidden = true;
       modo = iniciarAprender(
         panel,
         { tablero: tablero!, verbos: lista, candidatos: verbos, rng: Math.random, alExplorar: () => cambiarPestana('explorar'), motor },
