@@ -5,3 +5,5 @@ dist/
 
 # Listados en PDF de terceros: se guardan en la carpeta, pero no se publican
 *.pdf
+# Copias de progreso de alumnos (datos personales)
+byheart-*.json
